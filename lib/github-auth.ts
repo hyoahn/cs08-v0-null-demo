@@ -25,7 +25,9 @@ export interface GitHubUser {
 export function getStoredUser(): GitHubUser | null {
   if (typeof window === "undefined") return null
   const stored = localStorage.getItem("github_user")
-  return stored ? JSON.parse(stored) : null
+  try {
+    return stored ? JSON.parse(stored) : null
+  } catch { return null; }
 }
 
 export function storeUser(user: GitHubUser) {
