@@ -19,7 +19,12 @@ export default function Home() {
 
     if (token && userStr) {
       storeToken(token)
-      const userData = JSON.parse(userStr)
+      let userData;
+      try {
+        userData = JSON.parse(userStr);
+      } catch {
+        return;
+      }
       storeUser(userData)
       setUser(userData)
       // Clean URL
